@@ -40,7 +40,7 @@ body.bkpage { background: #f4f4f5; background-image: radial-gradient(circle at 1
 .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
 .cat { position: relative; text-align: left; background: #fff; border: 1.5px solid #e5e6e9; border-radius: 20px; padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 9px 22px rgba(22, 24, 27, .06); transition: transform .25s, border-color .25s, box-shadow .25s, background .25s }
 .cat:hover { transform: translateY(-3px); border-color: #ea9142 }
-.cat .ic { width: 54px; height: 54px; border-radius: 16px; background: #fff1e1; border: 1px solid #f6dcbc; color: #e0872e; display: grid; place-items: center; font-size: 26px }
+.cat .ic { width: 54px; height: 54px; border-radius: 16px; background: #fff1e1; border: 1px solid #f6dcbc; color: #e0872e; display: grid; place-items: center; font-size: 32px }
 .cat b { font-size: 18px; font-weight: 600 }
 .cat span.t { font-size: 14px; color: #6b6f76; line-height: 1.5 }
 .cat.sel, .item.sel { border-color: #ea9142; background: #fffaf4; box-shadow: 0 0 0 3px rgba(234, 145, 66, .16) }
@@ -54,7 +54,7 @@ body.bkpage { background: #f4f4f5; background-image: radial-gradient(circle at 1
 .items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px }
 .item { position: relative; text-align: left; display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 1.5px solid #e5e6e9; border-radius: 18px; padding: 18px; transition: transform .25s, border-color .25s, background .25s, box-shadow .25s; animation: pane .4s ease both }
 .item:hover { border-color: #ea9142; transform: translateY(-2px) }
-.item .ic { width: 50px; height: 50px; border-radius: 14px; background: #fff1e1; border: 1px solid #f6dcbc; color: #e0872e; display: grid; place-items: center; font-size: 24px; flex: none }
+.item .ic { width: 50px; height: 50px; border-radius: 14px; background: #fff1e1; border: 1px solid #f6dcbc; color: #e0872e; display: grid; place-items: center; font-size: 30px; flex: none }
 .item .tx { flex: 1; min-width: 0 }
 .item b { display: block; font-size: 16.5px; font-weight: 600 }
 .item .d { display: block; margin-top: 4px; font-size: 14px; color: #6b6f76; line-height: 1.5 }
@@ -196,3 +196,6 @@ body.bkpage h2 { font-family: var(--head); letter-spacing: -.03em }
 @media (max-width: 640px) {
     body.bkpage .bk-card { border-radius: 22px }
 }
+
+/* v18: bigger, clearer equipment icons */
+body.bkpage .item .ic svg, body.bkpage .cat .ic svg { stroke-width: 1.6 }

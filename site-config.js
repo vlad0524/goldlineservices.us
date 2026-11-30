@@ -130,23 +130,22 @@ window.SITE = (function () {
           text: "Repair burners, igniters, and controls on cooktops and ranges.",
           formName: "Cooktop & Range", formText: "Burners won't light or heat.", icon: "flame" },
 
-        garbageDisposal: { show: true, install: false, maintenance: true, wide: false, name: "Garbage Disposal", page: "garbage-disposal-repair.html", img: "./appliance/GarbageDisposal.webp",
+        garbageDisposal: { show: true, install: false, maintenance: true, wide: false, name: "Garbage Disposal", page: "garbage-disposal-repair.html", img: "./appliance/garbage-disposal.webp",
           ask: "Jammed, humming or leaking?",
           text: "Fix jams, humming, leaks and clogs, or replace the unit under your sink.",
           formName: "Garbage Disposal", formText: "Jammed, humming, leaking or not turning on.", icon: "tool" },
 
 
 
-        commercialRefrigerator: { show: true, install: false, maintenance: true, commercial: true, wide: false, name: "Commercial Refrigerator", page: "commercial-refrigerator-repair.html", img: "./appliance/CommercialRefrigerator.webp",
+        commercialRefrigerator: { show: true, install: false, maintenance: true, commercial: true, wide: false, name: "Commercial Refrigerator", page: "commercial-refrigerator-repair.html", img: "./appliance/refrigerator-lg.webp",
           ask: "Cooler not holding temperature?",
           text: "Standard side-door and reach-in refrigerators for restaurants, stores and offices.",
-          formName: "Commercial Refrigerator (Reach-in)", formText: "Side-door, reach-in, prep table, under-counter.", icon: "fridge", fee: "appliancesCom" },
+          formName: "Commercial Refrigerator", formText: "Side-door, reach-in, prep table, under-counter.", icon: "fridge", fee: "appliancesCom" },
 
-        commercialFreezer: { show: true, install: false, maintenance: true, commercial: true, wide: false, name: "Commercial Freezer", page: "commercial-freezer-repair.html", img: "./appliance/CommercialFreezer.webp",
+        commercialFreezer: { show: true, install: false, maintenance: true, commercial: true, wide: false, name: "Commercial Freezer", page: "commercial-freezer-repair.html", img: "./appliance/Sub-Zero-freezer.webp",
           ask: "Freezer too warm or frosting up?",
           text: "Standard reach-in and chest freezers, so your stock stays frozen.",
-          formName: "Commercial Freezer (Reach-in)", formText: "Reach-in, chest, under-counter freezer.", icon: "snow", fee: "appliancesCom" },
-
+          formName: "Commercial Freezer", formText: "Reach-in, chest, under-counter freezer.", icon: "snow", fee: "appliancesCom" },
 
         commercialWalkInCooler: { show: false, install: false, maintenance: true, commercial: true, wide: false, name: "Walk-in Cooler", page: "commercial-walk-in-cooler-repair.html", img: "./appliance/walk-in-cooler.webp",
           ask: "Walk-in too warm?",
@@ -180,22 +179,22 @@ window.SITE = (function () {
           text: "Repair ignition, heating, and temperature control issues.",
           formName: "Heater", formText: "Water not heating.", icon: "flame" },
 
-        saltCell: { show: true, install: false, maintenance: true, wide: false, name: "Salt Cells", page: "pool-salt-cell-repair.html", img: "./pool/PoolSaltCell.webp",
+        saltCell: { show: true, install: false, maintenance: true, wide: false, name: "Salt Cells", page: "pool-salt-cell-repair.html", img: "./pool/",
           ask: "Low chlorine or cell error?",
           text: "Inspect, clean, and replace salt cells to keep chlorine production steady.",
           formName: "Salt Cell", formText: "Low chlorine or cell errors.", icon: "bolt" },
         
-        plumbing: { show: true, install: false, maintenance: true, wide: false, name: "Plumbing (Above Ground)", page: "pool-plumbing-repair.html", img: "./pool/PoolPlumbing.webp",
+        plumbing: { show: true, install: false, maintenance: true, wide: false, name: "Plumbing (Above Ground)", page: "pool-plumbing-repair.html", img: "./pool/",
           ask: "Leaks at pipes or valves?",
           text: "Fix leaks, valves, and fittings on above-ground pool and spa plumbing.",
           formName: "Plumbing (Above Ground)", formText: "Leaks at pipes or valves.", icon: "tool" },
 
-        timers: { show: true, install: false, maintenance: true, wide: false, name: "Timers & Smart Systems", page: "pool-timers-repair.html", img: "./pool/PoolTimers.webp",
+        timers: { show: true, install: false, maintenance: true, wide: false, name: "Timers & Smart Systems", page: "pool-timers-repair.html", img: "./pool/",
           ask: "Timer or automation issues?",
           text: "Set up and repair timers, automation, and smart controls.",
           formName: "Timers & Smart Systems", formText: "Automation or timer issues.", icon: "cpu" },
 
-        electronics: { show: true, install: false, maintenance: true, wide: false, name: "Electronics", page: "pool-electronics-repair.html", img: "./pool/PoolElectronics.webp",
+        electronics: { show: true, install: false, maintenance: true, wide: false, name: "Electronics", page: "pool-electronics-repair.html", img: "./pool/",
           ask: "Control panel not responding?",
           text: "Diagnose control boards, panels, and electronic components.",
           formName: "Electronics", formText: "Control panels and boards.", icon: "cpu" }
@@ -209,7 +208,7 @@ window.SITE = (function () {
   const FEES = {
     appliances: { standard: 79,  emergency: 150 },
     hvac:       { standard: 79,  emergency: 150 },
-    hvacCom:    { standard: 150, emergency: 250 },  // HVAC commercial
+    hvacCom:    { standard: 150, emergency: 350 },  // HVAC commercial
     appliancesCom: { standard: 150, emergency: 250 }, // commercial refrigerators / freezers
     pool:       { standard: 79,  emergency: 150 }
   };
@@ -219,11 +218,11 @@ window.SITE = (function () {
          enabled: false  ->  hides all "credited toward your repair" texts in the booking form. */
   const CREDIT = {
     enabled: true,
-    appliances: 300,
-    hvac:       300,
-    hvacCom:    400, // HVAC commercial
-    appliancesCom: 400, // commercial refrigerators / freezers
-    pool:       300
+    appliances: 200,
+    hvac:       250,
+    hvacCom:    300, // HVAC commercial
+    appliancesCom: 300, // commercial refrigerators / freezers
+    pool:       250
   };
 
 
@@ -243,6 +242,17 @@ window.SITE = (function () {
 
          "Today" closes by itself when the last window no longer fits: with the settings above emergency today closes at 5:00 PM
          (8 PM - 3 h), minus "leadMinutes". "sameDayUntil" can only stop it EARLIER, never later. */
+  /* >>> EMERGENCY MODE: ONE SWITCH <<< ---------------------------------------------------------------------------------------------
+         EMERGENCY_ALL_DAYS = false  (CURRENT, quiet period)
+              - regular visits can be booked from TODAY (until SAME_DAY_UNTIL below) and every day except Sunday / holidays
+              - the Emergency checkbox is for SUNDAYS and HOLIDAYS only
+              - after the cut-off hour the booking form tells the customer to call for same-day or urgent visits
+         EMERGENCY_ALL_DAYS = true   (busy period, the previous behaviour)
+              - regular visits start tomorrow, Emergency covers today + tomorrow + Sundays + holidays
+         Everything else in SCHEDULE below stays as it is. */
+  const EMERGENCY_ALL_DAYS = false;
+  const SAME_DAY_UNTIL = 13;     // only when EMERGENCY_ALL_DAYS = false: today can be booked online until this hour (13 = 1:00 PM, 15 = 3:00 PM)
+
   const SCHEDULE = {
     daysAhead: 14,       // how many days the calendar shows
     leadMinutes: 0,      // today: the earliest window may start this many minutes from now (0 = no buffer, 30 = at least 30 min from now)
@@ -270,8 +280,8 @@ window.SITE = (function () {
     regular: {
       days: { mon: true, tue: true, wed: true, thu: true, fri: true, sat: true, sun: false },   // available for regular visits?
       holidays: false,     // holidays available for regular visits?
-      startFromDay: 1,     // first bookable day: 0 = today, 1 = tomorrow (default: today is NOT offered), 2 = day after tomorrow ...
-      sameDayUntil: null,  // only if startFromDay is 0. null = automatic. A number = stop taking today at this hour (14 = 2:00 PM)
+      startFromDay: EMERGENCY_ALL_DAYS ? 1 : 0,     // first bookable day: 0 = today, 1 = tomorrow (default: today is NOT offered), 2 = day after tomorrow ...
+      sameDayUntil: EMERGENCY_ALL_DAYS ? null : SAME_DAY_UNTIL,  // only if startFromDay is 0. null = automatic. A number = stop taking today at this hour (14 = 2:00 PM)
       latestEnd: 20,       // a regular window must END by this hour (20 = 8:00 PM). null = use "close" from hours above
       minWindow: 3,        // shortest arrival window the customer may pick, in HOURS
       minDays: 2           // the customer must choose at least this many days (1 = one day is enough)
@@ -280,11 +290,12 @@ window.SITE = (function () {
     /* ---------------------------------------- EMERGENCY requests (own settings) --------------------------------------------------------- */
     emergency: {
       enabled: true,       // false = NO emergency option at all (the Emergency checkbox is hidden everywhere)
-      days: { mon: true, tue: true, wed: true, thu: true, fri: true, sat: true, sun: true },    // do we work these days for emergency?
+      days: EMERGENCY_ALL_DAYS ? { mon: true, tue: true, wed: true, thu: true, fri: true, sat: true, sun: true } : { mon: false, tue: false, wed: false, thu: false, fri: false, sat: false, sun: true },    // do we work these days for emergency?
       holidays: true,      // do we work holidays for emergency?
-      daysAhead: 2,        // 2 = today + tomorrow. Days further out are offered ONLY if regular visits are not available that day
+      daysAhead: EMERGENCY_ALL_DAYS ? 2 : 14,        // 2 = today + tomorrow. Days further out are offered ONLY if regular visits are not available that day
                            //     (for example Sundays and holidays). 14 = every day of the calendar.
-      sameDayUntil: null,  // normal emergency windows today: null = automatic, a number = stop at this hour (15 = 3:00 PM)
+      today: true,         // true = Emergency can ALWAYS book today (any weekday), even if Emergency is otherwise Sundays / holidays only
+      sameDayUntil: EMERGENCY_ALL_DAYS ? null : 19,  // normal emergency windows today: null = automatic, a number = stop at this hour (15 = 3:00 PM)
       latestEnd: 21,       // an emergency window must END by this hour (21 = 9:00 PM). With evening visits ON, HVAC is cut at evening.from
       minWindow: 3,        // shortest arrival window, in HOURS
       minDays: 1,          // the customer must choose at least this many days
@@ -313,7 +324,7 @@ window.SITE = (function () {
   /* 4a) DIAGNOSIS PHOTOS: extra photos for the "Start with the symptom" block on each service page.
          By default the block shows only the page's own hero photo. Add more file paths here and the photos fade into each other automatically.
          "all" = added to every service page; or use the page name (e.g. "refrigerator-repair") for just that page.
-         Example:  "refrigerator-repair": ["./appliance/fridge-2.jpg", "./appliance/fridge-3.jpg"],   (the first photo is always the page's hero photo, yours come after it) */
+         Example:  "refrigerator-repair": ["./appliance/fridge-2.webp", "./appliance/fridge-3.webp"],   (the first photo is always the page's hero photo, yours come after it) */
   const DIAG_IMAGES = {
     all: [],   /* photos added to EVERY service page (leave [] if you do not need them) */
 
@@ -323,7 +334,6 @@ window.SITE = (function () {
     "mini-split-repair": [],
     "packaged-unit-repair": [],
     "through-the-wall-repair": [],
-
     "commercial-ac-repair": [],
     "commercial-heating-repair": [],
 
@@ -335,7 +345,6 @@ window.SITE = (function () {
     "oven-stove-repair": [],
     "cooktop-range-repair": [],
     "garbage-disposal-repair": [],
-
     "commercial-refrigerator-repair": [],
     "commercial-freezer-repair": [],
     "commercial-walk-in-cooler-repair": [],
@@ -415,7 +424,7 @@ window.SITE = (function () {
   const S = {
     phone: fmt(PHONE), phoneTel: "+1" + PHONE,
     sms: fmt(TEXT_PHONE), smsTel: "+1" + TEXT_PHONE,
-    warranty: WARRANTY, cities: CITIES, email: EMAIL, sheetsUrl: SHEETS_URL, fees: FEES, credit: CREDIT, schedule: SCHEDULE, commercial: COMMERCIAL, services: SERVICES, diagImages: DIAG_IMAGES, diagSeconds: DIAG_SECONDS
+    warranty: WARRANTY, cities: CITIES, email: EMAIL, sheetsUrl: SHEETS_URL, fees: FEES, credit: CREDIT, schedule: SCHEDULE, commercial: COMMERCIAL, services: SERVICES, diagImages: DIAG_IMAGES, diagSeconds: DIAG_SECONDS, emergencyAllDays: EMERGENCY_ALL_DAYS, sameDayUntil: SAME_DAY_UNTIL
   };
   const WARRANTY_ADJ = WARRANTY.replace(/\s+(month|year|day|week)s?$/i, "-$1");   /* "90 days" -> "90-day" (for "a 90-day warranty") */
   const MAP = { "{{warranty}}": WARRANTY_ADJ, "{{warrantyLong}}": WARRANTY, "{{rating}}": RATING, "{{reviewCount}}": REVIEW_COUNT, "{{reviewsUrl}}": REVIEWS_URL, "{{phone}}": S.phone, "{{phoneTel}}": S.phoneTel, "{{sms}}": S.sms, "{{smsTel}}": S.smsTel, "{{email}}": S.email };
@@ -489,6 +498,15 @@ window.SITE = (function () {
     document.querySelectorAll("#mega > div").forEach(c => { if (!c.querySelector("a")) c.remove(); });
     const mm = document.getElementById("mmenu"); if (mm) mm.querySelectorAll("h4").forEach(h => { const n = h.nextElementSibling; if (!n || n.tagName !== "A") h.remove(); });
   }
+  /* picture helper: tries the same file name with the other extensions (.webp .jpg .jpeg .png), so it does not matter if config says .jpg and the real file is .webp */
+  S.imgTry = function (el, list, fallback) {
+    var q = (list || []).slice(); el.__q = el.__q || q;
+    el.onerror = function () { var n = el.__q.shift(); if (n) el.src = n; else { el.onerror = null; if (fallback) el.src = fallback; } };
+  };
+  S.imgAlts = function (u) {
+    var m = String(u || '').match(/^(.*)\.(jpe?g|png|webp)(\?.*)?$/i); if (!m) return [u];
+    var out = [u]; ['webp', 'jpg', 'jpeg', 'png'].forEach(function (e) { var v = m[1] + '.' + e + (m[3] || ''); if (out.indexOf(v) < 0) out.push(v); }); return out;
+  };
   S.apply = walk; S.sub = sub;
   S.trackLead = function () { try { if (ADS_CONVERSION && typeof gtag === "function") gtag("event", "conversion", { send_to: ADS_CONVERSION }); } catch (e) { } };
   /* makes sure the Google tag is on the page (adds it if a page has none), then turns on the Google forwarding number */

@@ -70,7 +70,7 @@
         .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
         .cat { position: relative; text-align: left; background: #fff; border: 1.5px solid #e5e6e9; border-radius: 20px; padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 9px 22px rgba(22, 24, 27, .06); transition: transform .25s, border-color .25s, box-shadow .25s, background .25s }
         .cat:hover { transform: translateY(-3px); border-color: #ea9142 }
-        .cat .ic { width: 54px; height: 54px; border-radius: 16px; background: #fff1e1; border: 1px solid #f6dcbc; color: #e0872e; display: grid; place-items: center; font-size: 26px }
+        .cat .ic { width: 54px; height: 54px; border-radius: 16px; background: #fff1e1; border: 1px solid #f6dcbc; color: #e0872e; display: grid; place-items: center; font-size: 32px }
         .cat b { font-size: 18px; font-weight: 600 }
         .cat span.t { font-size: 14px; color: #6b6f76; line-height: 1.5 }
         .cat.sel, .item.sel { border-color: #ea9142; background: #fffaf4; box-shadow: 0 0 0 3px rgba(234, 145, 66, .16) }
@@ -82,9 +82,10 @@
 
         /* equipment items */
         .items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px }
+        .multi-h { margin: -6px 0 14px; font-size: 14px; color: #6b6f76; line-height: 1.5 }
         .item { position: relative; text-align: left; display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 1.5px solid #e5e6e9; border-radius: 18px; padding: 18px; transition: transform .25s, border-color .25s, background .25s, box-shadow .25s; animation: pane .4s ease both }
         .item:hover { border-color: #ea9142; transform: translateY(-2px) }
-        .item .ic { width: 50px; height: 50px; border-radius: 14px; background: #fff1e1; border: 1px solid #f6dcbc; color: #e0872e; display: grid; place-items: center; font-size: 24px; flex: none }
+        .item .ic { width: 50px; height: 50px; border-radius: 14px; background: #fff1e1; border: 1px solid #f6dcbc; color: #e0872e; display: grid; place-items: center; font-size: 30px; flex: none }
         .item .tx { flex: 1; min-width: 0 }
         .item b { display: block; font-size: 16.5px; font-weight: 600 }
         .item .d { display: block; margin-top: 4px; font-size: 14px; color: #6b6f76; line-height: 1.5 }
@@ -282,6 +283,7 @@
                     <div id="itemsBox" hidden>
                         <div class="credit-h" id="creditHead"><span class="ck"><i data-ic="check"></i></span><span id="creditHeadT"></span></div>
                         <h2 class="sub">Select the equipment <span class="rq">*</span></h2>
+                        <p class="multi-h" id="multiHint" hidden>You can choose more than one, for example a pump and a filter. One diagnostic visit covers them all.</p>
                         <div class="items" id="items"></div>
                         <div class="er" id="e-item">Please select the equipment.</div>
                         <div class="callout credit-n" id="creditNote"><i data-ic="info"></i><div id="creditNoteT"></div></div>
@@ -341,12 +343,13 @@
                     <div class="kk">Availability</div>
                     <h1>When are you available?</h1>
                     <p class="lede">Pick every day that works for you, then the hours you'll be home between <span id="ldH">8:00 AM and 9:00 PM</span>. Each day needs a window of at least <span id="ldG">3 hours</span>. <span id="ldD"></span><span id="ldE">Need a technician today? Choose Emergency below.</span></p>
-                    <label class="chk emg"><input type="checkbox" id="emg"><span><b>Emergency (urgent) visit</b>: need a technician today? Check this for same-day and priority scheduling<span id="emIncl"></span>. Diagnostic fee: <b id="emfee2"></b> instead of <b id="emreg2"></b> with regular scheduling.</span></label>
+                    <label class="chk emg"><input type="checkbox" id="emg"><span><b>Emergency (urgent) visit</b>: <span id="emLead">need a technician today? Check this for same-day and priority scheduling</span><span id="emIncl"></span>. Diagnostic fee: <b id="emfee2"></b> instead of <b id="emreg2"></b> with regular scheduling.</span></label>
                     <div class="emnote" id="emnote" hidden><span id="emWhen"></span> For the fastest response, please call <a href="tel:{{phoneTel}}">{{phone}}</a>. Emergency diagnostic visit: <b id="emfee"></b> (<span id="emreg"></span> with regular scheduling).<span id="emev"></span></div>
                     <div class="days" id="days"></div>
                     <div class="drows" id="drows"></div>
                     <div class="er" id="e-days" style="margin-top:12px">Please select at least one day.</div>
                     <div class="callout" id="evnote" hidden></div>
+                    <div class="callout" id="todayHint" hidden><i data-ic="phone"></i><div id="todayHintT"></div></div>
                     <div class="callout"><i data-ic="phone"></i><div>We'll call or text you to agree on the exact arrival time. <b>Your appointment is confirmed once we speak with you.</b> Need help right now? Call <a href="tel:{{phoneTel}}" style="color:#b35f12;font-weight:600">{{phone}}</a>.</div></div>
                     <div class="acts"><button class="back" data-back><i data-ic="arrow"></i>Back</button><button class="btn btn-grad" data-next>Review request</button></div>
                 </section>
@@ -395,7 +398,7 @@
             g.items.forEach(i => {
                 const tid = i.into || g.mergeInto || g.id, T = SITE.services[tid];   /* an item may go into another tile (into) and use its own fee group (fee) */
                 if (!SERVICES[tid]) SERVICES[tid] = { label: T.title, icon: T.icon, text: T.text, brand: !!T.brand, items: [] };
-                SERVICES[tid].items.push({ k: i.k, n: i.formName || i.name, d: i.formText || '', g: i.fee || g.fee || g.id, icon: i.icon || T.icon, commercial: g.id === 'commercial' || !!i.commercial });
+                SERVICES[tid].items.push({ k: i.k, n: i.formName || i.name, d: i.formText || '', g: i.fee || g.fee || g.id, icon: 'k_' + i.k, commercial: g.id === 'commercial' || !!i.commercial });
             });
         });
         Object.values(SERVICES).forEach(t => t.items.sort((x, y) => (x.commercial ? 1 : 0) - (y.commercial ? 1 : 0)));   /* residential first, commercial last */
@@ -416,9 +419,35 @@
             drop: '<path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3z"/>', bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
             home: '<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>',
             tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7V21h3.3l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
-            cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'
+            cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+            k_poolLadder: '<path d="M9 15V6a3 3 0 0 0-3-3M15 15V6a3 3 0 0 1 3-3"/><path d="M9 7.5h6M9 10.5h6M9 13.5h6"/><path d="M3 18c2-2 4 2 6 0s4 2 6 0 4 2 6 0"/>',
+            k_airConditioner: '<rect x="3" y="4" width="18" height="9" rx="2"/><path d="M7 9h10M8 17v3M12 16v5M16 17v3"/>',
+            k_furnace: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 6.5h8M8 9h8"/><path d="M12 19c-1.9 0-3-1.2-3-2.5 0-1.5 1.4-2.2 1.7-3.8 1.5.9 3.3 2.2 3.3 3.8 0 1.3-1 2.5-2 2.5z"/>',
+            k_miniSplit: '<rect x="2.5" y="4" width="19" height="8" rx="2.5"/><path d="M6 9.5h12"/><circle cx="18" cy="7" r=".7"/><path d="M7 15.5c0 1.6 1.5 1.6 1.5 3.5M12 15.5c0 1.6 1.5 1.6 1.5 3.5M17 15.5c0 1.6 1.5 1.6 1.5 3.5"/>',
+            k_packaged: '<rect x="2.5" y="9.5" width="19" height="9.5" rx="1.5"/><ellipse cx="8.5" cy="6.8" rx="4" ry="1.4"/><path d="M4.5 6.8v2.7M12.5 6.8v2.7"/><path d="M5.5 12.8h6M5.5 15.8h6M15 9.5V19"/><path d="M5.5 19v2M18.5 19v2"/>',
+            k_wallUnit: '<rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M5.5 7.5h9M5.5 10h9"/><rect x="16.7" y="6.3" width="2.6" height="4.2" rx=".6"/><path d="M2.5 13h19M5.5 16h13M5.5 18h13"/>',
+            k_commercialAc: '<path d="M4 21V8l8-5 8 5v13z"/><path d="M12 10v7M9 11.5l6 4M15 11.5l-6 4"/>',
+            k_commercialHeating: '<path d="M4 21V8l8-5 8 5v13z"/><path d="M12 19c-1.9 0-3-1.2-3-2.5 0-1.5 1.4-2.2 1.7-3.8 1.5.9 3.3 2.2 3.3 3.8 0 1.3-1 2.5-2 2.5z"/>',
+            k_refrigerator: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 9h14M8 5.5v1.5M8 12v3"/>',
+            k_freezer: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 7v10M8.5 9l7 6M15.5 9l-7 6"/>',
+            k_washer: '<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="4.5"/><path d="M8 6h.01M11 6h.01"/>',
+            k_dryer: '<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="4.5"/><path d="M9.5 14c.8-1.2 1.7 1.2 2.5 0s1.7 1.2 2.5 0"/><path d="M8 6h.01M11 6h.01"/>',
+            k_ovenStove: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M7 6h.01M11 6h.01"/><rect x="7" y="12" width="10" height="6" rx="1"/>',
+            k_cooktopRange: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="2"/><circle cx="15.5" cy="9" r="2"/><circle cx="8.5" cy="15.5" r="2"/><circle cx="15.5" cy="15.5" r="2"/>',
+            k_garbageDisposal: '<path d="M3 7h18M5 7v2a7 7 0 0 0 14 0V7"/><circle cx="12" cy="12" r="2"/><path d="M12 19v3"/>',
+            k_commercialRefrigerator: '<rect x="3" y="2" width="18" height="20" rx="2"/><path d="M12 2v20M9 9v4M15 9v4"/>',
+            k_commercialFreezer: '<rect x="3" y="2" width="18" height="20" rx="2"/><path d="M12 2v20M7.5 8v7M5 9.5l5 4M10 9.5l-5 4"/>',
+            k_commercialWalkInCooler: '<path d="M3 21V4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v17M2 21h20"/><rect x="7" y="8" width="10" height="13"/><path d="M14.5 15v2"/>',
+            k_commercialWalkInFreezer: '<path d="M3 21V4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v17M2 21h20"/><rect x="7" y="8" width="10" height="13"/><path d="M12 11v7M9.5 12.5l5 4M14.5 12.5l-5 4"/>',
+            k_pump: '<circle cx="10" cy="14" r="6"/><circle cx="10" cy="14" r="1.6"/><path d="M10 8V3M5 3h10M16 14h5"/>',
+            k_filter: '<path d="M7 4h10v3a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z"/><path d="M8 13c1.3-1 2.7 1 4 0s2.7 1 4 0M8 17c1.3-1 2.7 1 4 0s2.7 1 4 0"/>',
+            k_heater: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M12 16.5c-1.9 0-3-1.2-3-2.5 0-1.5 1.4-2.2 1.7-3.8 1.5.9 3.3 2.2 3.3 3.8 0 1.3-1 2.5-2 2.5zM8 19v2M16 19v2"/>',
+            k_saltCell: '<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 7v10M12 7v10M16 7v10M6 7V4M18 7V4"/>',
+            k_plumbing: '<path d="M2 15h6M16 15h6"/><path d="M8 11v8l4-2 4 2v-8l-4 2z"/><path d="M12 13V6M9 6h6"/>',
+            k_timers: '<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M9 3h6M12 3v3"/>',
+            k_electronics: '<rect x="4" y="3" width="16" height="18" rx="2"/><rect x="7" y="6" width="10" height="5" rx="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="12" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/>'
         };
-        const ic = n => `<svg viewBox="0 0 24 24">${P[n]}</svg>`;
+        const ic = n => `<svg viewBox="0 0 24 24">${P[n] || P.tool}</svg>`;
         const $ = id => document.getElementById(id);
         const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
         const money = n => '$' + Number(n).toFixed(Number.isInteger(+n) ? 0 : 2);
@@ -434,7 +463,7 @@
         document.querySelectorAll('.mobile a').forEach(a => a.addEventListener('click', () => hd.classList.remove('open')));
 
         /* ---------- state ---------- */
-        const S = { cat: null, item: null, brand: '', notes: '', files: [], days: {} };
+        const S = { cat: null, item: null, items: [], brand: '', notes: '', files: [], days: {} };
         const NAMES = ['Service', 'Details', 'Availability', 'Review'];
         let step = 1;
         $('steps4').innerHTML = NAMES.map((n, i) => `<li data-s="${i + 1}"><span>${i + 1}</span>${n}</li>`).join('');
@@ -471,23 +500,30 @@
         }
 
         /* ---------- STEP 1 ---------- */
-        $('cats').innerHTML = Object.entries(SERVICES).map(([k, c]) => `<button type="button" class="cat" data-k="${k}" aria-pressed="false"><span class="ic">${ic(c.icon)}</span><span class="tx"><b>${c.label}</b><span class="t">${c.text}</span></span><span class="tick">${ic('check')}</span></button>`).join('');
+        $('cats').innerHTML = Object.entries(SERVICES).map(([k, c]) => `<button type="button" class="cat" data-k="${k}" aria-pressed="false"><span class="ic">${ic({ hvac: 'k_airConditioner', appliances: 'k_refrigerator', pool: 'k_poolLadder' }[k] || c.icon)}</span><span class="tx"><b>${c.label}</b><span class="t">${c.text}</span></span><span class="tick">${ic('check')}</span></button>`).join('');
         $('cats').addEventListener('click', e => { const b = e.target.closest('.cat'); if (b) pickCat(b.dataset.k, true); });
         function pickCat(k, scroll) {
-            if (S.cat !== k) { S.cat = k; S.item = null; }
+            if (S.cat !== k) { S.cat = k; S.item = null; S.items = []; }
             document.querySelectorAll('.cat').forEach(c => { const on = c.dataset.k === k; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on); });
             const c = SERVICES[k];
             const hasCom = c.items.some(x => x.commercial);
             $('items').innerHTML = c.items.map((it, i) => (hasCom && (i === 0 || (it.commercial && !c.items[i - 1].commercial)) ? `<div class="grp">${it.commercial ? 'Commercial' : 'Residential'}</div>` : '') + `<button type="button" class="item" data-i="${i}" style="animation-delay:${i * 50}ms" aria-pressed="false"><span class="ic">${ic(it.icon)}</span><span class="tx"><b>${it.n}</b><span class="d">${it.d}</span></span><span class="fee">${money(FEES[it.g].standard)}<small>diagnostic</small></span><span class="tick">${ic('check')}</span></button>`).join('');
             drawCredit(c.items[0].g);
-            $('itemsBox').hidden = false; $('brandBox').hidden = !c.brand; $('notesBox').hidden = true;
+            $('multiHint').hidden = !MULTI[k];
+            $('itemsBox').hidden = false; $('brandBox').hidden = !c.brand; $('notesBox').hidden = !S.item;
             if (scroll) $('itemsBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
         $('items').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) pickItem(+b.dataset.i); });
+        const MULTI = { pool: true };   /* categories where several items can be picked in one request */
+        const eqName = () => S.items.map(x => x.n).join(' + ');
         function pickItem(i) {
-            S.item = SERVICES[S.cat].items[i]; drawCredit(S.item.g);
-            document.querySelectorAll('.item').forEach(x => { const on = +x.dataset.i === i; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on); });
-            $('notesBox').hidden = false; $('e-item').classList.remove('on');
+            const it = SERVICES[S.cat].items[i];
+            if (MULTI[S.cat]) { const j = S.items.indexOf(it); if (j > -1) S.items.splice(j, 1); else S.items.push(it); }
+            else S.items = [it];
+            S.item = S.items[0] || null;
+            if (S.item) drawCredit(S.item.g);
+            document.querySelectorAll('.item').forEach(x => { const on = S.items.indexOf(SERVICES[S.cat].items[+x.dataset.i]) > -1; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on); });
+            $('notesBox').hidden = !S.item; if (S.item) $('e-item').classList.remove('on');
         }
         const pf = $('phone');
         pf.addEventListener('input', () => { const d = pf.value.replace(/\D/g, '').slice(0, 10); pf.value = d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0, 3)}) ${d.slice(3)}` : d; });
@@ -535,7 +571,7 @@
             if (!base) return null;
             const cl = SITE.closure(iso(d)); if (cl && !(em && cl.emergency)) return null;   /* closed dates */
             if (!em) { if (i < REG.startFromDay || !onIn(REG, d)) return null; }
-            else { if (!EM_ON || !onIn(EM, d)) return null; if (i >= EM.daysAhead && hoursOf(d, false)) return null; }
+            else { if (!EM_ON || !(onIn(EM, d) || (i === 0 && EM.today))) return null; if (i >= EM.daysAhead && hoursOf(d, false)) return null; }
             const lim = (em ? EM : REG).latestEnd, ec = (em && evFee(S.item) != null && (i === 0 || EV.otherDays)) ? EV_UNTIL : null;
             let nc = Math.min(base[1] * 60, lim != null ? lim * 60 : 1e9);
             if (ec != null) nc = Math.min(nc, EV_FROM);   /* a normal window never runs into the evening */
@@ -570,6 +606,7 @@
             if (h[2] != null) c = Math.max(c, cap(h[2], gap(EV_FROM, true), EV.sameDayUntil, LEAD));
             return c < 0 ? null : c;
         }
+        const EM_SPECIAL = !['mon', 'tue', 'wed', 'thu', 'fri', 'sat'].some(k => EM.days[k]);   /* emergency only on Sundays / holidays (site-config.js: EMERGENCY_ALL_DAYS = false) */
         const joinOr = a => a.length > 2 ? a.slice(0, -1).join(', ') + ', or ' + a[a.length - 1] : a.join(' or ');
         function drawNote() {
             const it = S.item, f = it ? FEES[it.g] : null;
@@ -577,10 +614,14 @@
             $('emfee').textContent = a; $('emreg').textContent = b; $('emfee2').textContent = a; $('emreg2').textContent = b;
             const extra = [!REG.days.sat && EM.days.sat && 'Saturdays', !REG.days.sun && EM.days.sun && 'Sundays', !REG.holidays && EM.holidays && 'holidays'].filter(Boolean);
             const lt = lastToday(), parts = lt != null ? ['<b>today</b> (book by ' + fmt(lt) + ')'] : [];
-            if (EM.daysAhead >= DAYS_AHEAD) parts.push('<b>any other day</b>');
-            else { if (EM.daysAhead > 1) parts.push(EM.daysAhead === 2 ? '<b>tomorrow</b>' : 'the next <b>' + (EM.daysAhead - 1) + ' days</b>'); if (extra.length) parts.push('any <b>' + extra.join(' or ') + '</b>'); }
+            if (EM.daysAhead >= DAYS_AHEAD && !EM_SPECIAL) parts.push('<b>any other day</b>');
+            else { if (!EM_SPECIAL && EM.daysAhead > 1) parts.push(EM.daysAhead === 2 ? '<b>tomorrow</b>' : 'the next <b>' + (EM.daysAhead - 1) + ' days</b>'); if (extra.length) parts.push('any <b>' + extra.join(' or ') + '</b>'); }
             $('emWhen').innerHTML = parts.length ? 'Emergency visits: ' + joinOr(parts) + '.' : 'Emergency visits are not available online right now.';
-            $('emIncl').textContent = extra.length ? ', including ' + extra.join(' and ') : '';
+            if (EM_SPECIAL) {
+                const when = [EM.days.sun && 'a Sunday', EM.holidays && 'a holiday'].filter(Boolean).join(' or ');
+                $('emLead').textContent = 'need a technician ' + (EM.today ? 'today, or on ' : 'on ') + when + '? Check this for same-day and priority scheduling'; $('emIncl').textContent = '';
+                if ($('ldE')) $('ldE').textContent = 'Need a technician ' + (EM.today ? 'today, or on ' : 'on ') + when + '? Choose Emergency below.';
+            } else $('emIncl').textContent = extra.length ? ', including ' + extra.join(' and ') : '';
             $('emev').textContent = evFee(it) != null ? ` Evening visit (${fmt(EV_FROM)} – ${fmt(EV_UNTIL)}): ${money(evFee(it))} diagnostic visit.` : '';
             drawLede(); drawEv();
         }
@@ -597,7 +638,18 @@
             el.innerHTML = `<i data-ic="info"></i><div><b>Evening visit.</b> You chose an arrival window that starts at ${fmt(EV_FROM)} or later, so the diagnostic fee for this visit is <b>${money(evFee(S.item))}</b> (instead of ${money(fe)}). To keep ${money(fe)}, choose a window that ends by ${fmt(by)}.</div>`;
             swap();
         }
+        function drawHint() {
+            const el = $('todayHint'), tdy = new Date(today); let msg = '';
+            if (REG.startFromDay === 0 && !dayOk(tdy)) {
+                const base = SCH.hours[DOW[tdy.getDay()]], reg = base && onIn(REG, tdy) && !SITE.closure(TODAY);
+                const tel = '<a href="tel:{{phoneTel}}" style="color:#b35f12;font-weight:600">{{phone}}</a>';
+                if (reg) { const lt = lastToday(); msg = '<b>Need a visit today?</b> Regular booking for today' + (typeof REG.sameDayUntil === 'number' ? ' closes at ' + fmt(REG.sameDayUntil * 60) : ' is closed for now') + '. ' + (lt != null ? 'Check <b>Emergency</b> above for a same-day priority visit (book by ' + fmt(lt) + '), or call ' + tel + '.' : 'For an emergency or any visit still possible today, please call ' + tel + '.'); }
+                else if (EM_ON && !hoursOf(tdy, true)) msg = '<b>Need a visit today?</b> Please call ' + tel + ' and we will see what we can do.';
+            }
+            el.hidden = !msg; if (msg) { $('todayHintT').innerHTML = SITE.sub ? SITE.sub(msg) : msg; swap(); }
+        }
         function drawDays() {
+            drawHint();
             $('days').innerHTML = DAYLIST.map((d, i) => {
                 const k = iso(d), ok = dayOk(d), hol = isHol(d), sun = d.getDay() === 0;
                 let sub;
@@ -683,7 +735,7 @@
         function renderReview() {
             const c = SERVICES[S.cat], it = S.item, addr = `${val('street')}${val('apt') ? ', ' + val('apt') : ''}, ${val('city')}, Illinois ${val('zip')}`;
             $('review').innerHTML = `
-            <div class="rc"><h3>Service <a data-e="1">Edit</a></h3><p><b>${c.label}: ${esc(it.n)}</b>${S.brand && c.brand ? `<br>Brand: ${esc(S.brand)}` : ''}<br>${esc(S.notes)}${S.files.length ? `<br><small>${S.files.length} photo(s) attached</small>` : ''}</p><div class="tot"><span>Diagnostic visit</span><span>${money(feeOf(it))}</span></div></div>
+            <div class="rc"><h3>Service <a data-e="1">Edit</a></h3><p><b>${c.label}: ${esc(eqName())}</b>${S.brand && c.brand ? `<br>Brand: ${esc(S.brand)}` : ''}<br>${esc(S.notes)}${S.files.length ? `<br><small>${S.files.length} photo(s) attached</small>` : ''}</p><div class="tot"><span>Diagnostic visit</span><span>${money(feeOf(it))}</span></div></div>
             <div class="rc"><h3>Contact &amp; address <a data-e="2">Edit</a></h3><p><b>${esc(val('name'))}</b><br>${esc(val('phone'))}<br>${esc(val('email'))}<br>${esc(addr)}</p></div>
             <div class="rc full"><h3>Availability <a data-e="3">Edit</a></h3><p>${emergency ? '<b>Emergency (urgent) visit' + (evHit() ? ' · evening' : '') + '</b><br>' : ''}${dayLines().map(esc).join('<br>')}</p></div>`;
             const cr = CREDIT.enabled && CREDIT[it.g] != null;
@@ -703,11 +755,11 @@
             $('c1').classList.toggle('bad', !ok1); $('c2').classList.toggle('bad', !ok2);
             if (!(ok1 && ok2)) { $('e-chk').classList.add('on'); return; }
             const c = SERVICES[S.cat], data = {
-                category: c.label, equipment: S.item.n, segment: S.item.commercial ? 'Commercial' : 'Residential', brand: c.brand ? S.brand : '', source: 'Booking form', diagnostic_fee: feeOf(S.item), evening: evHit(), standard_fee: FEES[S.item.g].standard, emergency_fee: FEES[S.item.g].emergency, problem: S.notes,
+                category: c.label, equipment: eqName(), segment: S.items.some(x => x.commercial) ? 'Commercial' : 'Residential', brand: c.brand ? S.brand : '', source: 'Booking form', diagnostic_fee: feeOf(S.item), evening: evHit(), standard_fee: FEES[S.item.g].standard, emergency_fee: FEES[S.item.g].emergency, problem: S.notes,
                 name: val('name'), phone: val('phone'), email: val('email'),
                 address: `${val('street')}${val('apt') ? ' ' + val('apt') : ''}, ${val('city')}, IL ${val('zip')}`, availability: dayLines().join(' | '), emergency: emergency
             };
-            if (typeof gtag === 'function') gtag('event', 'generate_lead', { category: c.label, equipment: S.item.n });
+            if (typeof gtag === 'function') gtag('event', 'generate_lead', { category: c.label, equipment: eqName() });
             const btn = $('send'); btn.disabled = true; btn.textContent = 'Sending…'; $('sendErr').textContent = '';
             if (SHEETS_URL) {
                 try {
