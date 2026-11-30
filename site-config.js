@@ -179,22 +179,22 @@ window.SITE = (function () {
           text: "Repair ignition, heating, and temperature control issues.",
           formName: "Heater", formText: "Water not heating.", icon: "flame" },
 
-        saltCell: { show: true, install: false, maintenance: true, wide: false, name: "Salt Cells", page: "pool-salt-cell-repair.html", img: "./pool/",
+        saltCell: { show: true, install: false, maintenance: true, wide: false, name: "Salt Cells", page: "pool-salt-cell-repair.html", img: "./pool/PoolSaltCell.webp",
           ask: "Low chlorine or cell error?",
           text: "Inspect, clean, and replace salt cells to keep chlorine production steady.",
           formName: "Salt Cell", formText: "Low chlorine or cell errors.", icon: "bolt" },
         
-        plumbing: { show: true, install: false, maintenance: true, wide: false, name: "Plumbing (Above Ground)", page: "pool-plumbing-repair.html", img: "./pool/",
+        plumbing: { show: true, install: false, maintenance: true, wide: false, name: "Plumbing (Above Ground)", page: "pool-plumbing-repair.html", img: "./pool/PoolPlumbing.webp",
           ask: "Leaks at pipes or valves?",
           text: "Fix leaks, valves, and fittings on above-ground pool and spa plumbing.",
           formName: "Plumbing (Above Ground)", formText: "Leaks at pipes or valves.", icon: "tool" },
 
-        timers: { show: true, install: false, maintenance: true, wide: false, name: "Timers & Smart Systems", page: "pool-timers-repair.html", img: "./pool/",
+        timers: { show: true, install: false, maintenance: true, wide: false, name: "Timers & Smart Systems", page: "pool-timers-repair.html", img: "./pool/PoolTimers.webp",
           ask: "Timer or automation issues?",
           text: "Set up and repair timers, automation, and smart controls.",
           formName: "Timers & Smart Systems", formText: "Automation or timer issues.", icon: "cpu" },
 
-        electronics: { show: true, install: false, maintenance: true, wide: false, name: "Electronics", page: "pool-electronics-repair.html", img: "./pool/",
+        electronics: { show: true, install: false, maintenance: true, wide: false, name: "Electronics", page: "pool-electronics-repair.html", img: "./pool/PoolElectronics.webp",
           ask: "Control panel not responding?",
           text: "Diagnose control boards, panels, and electronic components.",
           formName: "Electronics", formText: "Control panels and boards.", icon: "cpu" }
