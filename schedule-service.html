@@ -82,6 +82,11 @@
 
         /* equipment items */
         .items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px }
+        .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 16px }
+        .sg { text-align: left; padding: 12px 16px; border: 1.5px solid #e4e5e8; border-radius: 14px; background: #fff; display: grid; gap: 2px; transition: border-color .2s, background .2s, box-shadow .2s }
+        .sg b { font-size: 15px; font-weight: 600 } .sg span { font-size: 13px; color: #8a8e95 }
+        .sg:hover { border-color: #ea9142 }
+        .sg.sel { border-color: #ea9142; background: #fff7ee; box-shadow: 0 0 0 3px rgba(234,145,66,.14) }
         .multi-h { margin: -6px 0 14px; font-size: 14px; color: #6b6f76; line-height: 1.5 }
         .item { position: relative; text-align: left; display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 1.5px solid #e5e6e9; border-radius: 18px; padding: 18px; transition: transform .25s, border-color .25s, background .25s, box-shadow .25s; animation: pane .4s ease both }
         .item:hover { border-color: #ea9142; transform: translateY(-2px) }
@@ -283,6 +288,7 @@
                     <div id="itemsBox" hidden>
                         <div class="credit-h" id="creditHead"><span class="ck"><i data-ic="check"></i></span><span id="creditHeadT"></span></div>
                         <h2 class="sub">Select the equipment <span class="rq">*</span></h2>
+                        <div class="seg" id="seg" hidden role="group" aria-label="Type of service"><button type="button" class="sg" data-s="res" aria-pressed="true"><b>Residential</b><span>For your home</span></button><button type="button" class="sg" data-s="com" aria-pressed="false"><b>Commercial</b><span>For your business</span></button></div>
                         <p class="multi-h" id="multiHint" hidden>You can choose more than one, for example a pump and a filter. One diagnostic visit covers them all.</p>
                         <div class="items" id="items"></div>
                         <div class="er" id="e-item">Please select the equipment.</div>
@@ -506,14 +512,26 @@
             if (S.cat !== k) { S.cat = k; S.item = null; S.items = []; }
             document.querySelectorAll('.cat').forEach(c => { const on = c.dataset.k === k; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on); });
             const c = SERVICES[k];
-            const hasCom = c.items.some(x => x.commercial);
-            $('items').innerHTML = c.items.map((it, i) => (hasCom && (i === 0 || (it.commercial && !c.items[i - 1].commercial)) ? `<div class="grp">${it.commercial ? 'Commercial' : 'Residential'}</div>` : '') + `<button type="button" class="item" data-i="${i}" style="animation-delay:${i * 50}ms" aria-pressed="false"><span class="ic">${ic(it.icon)}</span><span class="tx"><b>${it.n}</b><span class="d">${it.d}</span></span><span class="fee">${money(FEES[it.g].standard)}<small>diagnostic</small></span><span class="tick">${ic('check')}</span></button>`).join('');
-            drawCredit(c.items[0].g);
+            const hasCom = c.items.some(x => x.commercial), hasRes = c.items.some(x => !x.commercial);
+            S.seg = hasRes ? 'res' : 'com';
+            $('seg').hidden = !(hasCom && hasRes);   /* the Residential / Commercial switch appears only when this category has both */
+            drawItems();
             $('multiHint').hidden = !MULTI[k];
             $('itemsBox').hidden = false; $('brandBox').hidden = !c.brand; $('notesBox').hidden = !S.item;
             if (scroll) $('itemsBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
         $('items').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) pickItem(+b.dataset.i); });
+        function drawItems() {
+            const c = SERVICES[S.cat], both = !$('seg').hidden;
+            const vis = c.items.map((it, i) => ({ it, i })).filter(x => !both || (S.seg === 'com') === !!x.it.commercial);
+            $('items').innerHTML = vis.map(({ it, i }, n) => `<button type="button" class="item" data-i="${i}" style="animation-delay:${n * 50}ms" aria-pressed="false"><span class="ic">${ic(it.icon)}</span><span class="tx"><b>${it.n}</b><span class="d">${it.d}</span></span><span class="fee">${money(FEES[it.g].standard)}<small>diagnostic</small></span><span class="tick">${ic('check')}</span></button>`).join('');
+            document.querySelectorAll('#seg .sg').forEach(b => { const on = b.dataset.s === S.seg; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
+            drawCredit(vis[0].it.g);
+            S.items = S.items.filter(x => vis.some(v => v.it === x)); S.item = S.items[0] || null;
+            document.querySelectorAll('.item').forEach(x => { const on = S.items.indexOf(c.items[+x.dataset.i]) > -1; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on); });
+            $('notesBox').hidden = !S.item;
+        }
+        $('seg').addEventListener('click', e => { const b = e.target.closest('.sg'); if (!b || b.dataset.s === S.seg) return; S.seg = b.dataset.s; S.items = []; S.item = null; drawItems(); });
         const MULTI = { pool: true };   /* categories where several items can be picked in one request */
         const eqName = () => S.items.map(x => x.n).join(' + ');
         function pickItem(i) {
@@ -781,7 +799,7 @@
             if (!k || !SERVICES[k]) return;
             pickCat(k, false);
             const i = SERVICES[k].items.findIndex(x => x.n.toLowerCase() === (q.get('item') || '').toLowerCase());
-            if (i > -1) pickItem(i);
+            if (i > -1) { if (!$('seg').hidden && (S.seg === 'com') !== !!SERVICES[k].items[i].commercial) { S.seg = SERVICES[k].items[i].commercial ? 'com' : 'res'; drawItems(); } pickItem(i); }
         })();
         if (!EM_ON) { document.querySelector('.chk.emg').style.display = 'none'; $('ldE').hidden = true; }
         drawDays();
