@@ -130,22 +130,23 @@ window.SITE = (function () {
           text: "Repair burners, igniters, and controls on cooktops and ranges.",
           formName: "Cooktop & Range", formText: "Burners won't light or heat.", icon: "flame" },
 
-        garbageDisposal: { show: true, install: false, maintenance: true, wide: false, name: "Garbage Disposal", page: "garbage-disposal-repair.html", img: "./appliance/garbage-disposal.webp",
+        garbageDisposal: { show: true, install: false, maintenance: true, wide: false, name: "Garbage Disposal", page: "garbage-disposal-repair.html", img: "./appliance/GarbageDisposal.webp",
           ask: "Jammed, humming or leaking?",
           text: "Fix jams, humming, leaks and clogs, or replace the unit under your sink.",
           formName: "Garbage Disposal", formText: "Jammed, humming, leaking or not turning on.", icon: "tool" },
 
 
 
-        commercialRefrigerator: { show: true, install: false, maintenance: true, commercial: true, wide: false, name: "Commercial Refrigerator", page: "commercial-refrigerator-repair.html", img: "./appliance/refrigerator-lg.webp",
+        commercialRefrigerator: { show: true, install: false, maintenance: true, commercial: true, wide: false, name: "Commercial Refrigerator", page: "commercial-refrigerator-repair.html", img: "./appliance/CommercialRefrigerator.webp",
           ask: "Cooler not holding temperature?",
           text: "Standard side-door and reach-in refrigerators for restaurants, stores and offices.",
           formName: "Commercial Refrigerator", formText: "Side-door, reach-in, prep table, under-counter.", icon: "fridge", fee: "appliancesCom" },
 
-        commercialFreezer: { show: true, install: false, maintenance: true, commercial: true, wide: false, name: "Commercial Freezer", page: "commercial-freezer-repair.html", img: "./appliance/Sub-Zero-freezer.webp",
+        commercialFreezer: { show: true, install: false, maintenance: true, commercial: true, wide: false, name: "Commercial Freezer", page: "commercial-freezer-repair.html", img: "./appliance/CommercialFreezer.webp",
           ask: "Freezer too warm or frosting up?",
           text: "Standard reach-in and chest freezers, so your stock stays frozen.",
           formName: "Commercial Freezer", formText: "Reach-in, chest, under-counter freezer.", icon: "snow", fee: "appliancesCom" },
+
 
         commercialWalkInCooler: { show: false, install: false, maintenance: true, commercial: true, wide: false, name: "Walk-in Cooler", page: "commercial-walk-in-cooler-repair.html", img: "./appliance/walk-in-cooler.webp",
           ask: "Walk-in too warm?",
