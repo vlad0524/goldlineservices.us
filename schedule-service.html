@@ -82,11 +82,14 @@
 
         /* equipment items */
         .items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px }
-        .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 16px }
-        .sg { text-align: left; padding: 12px 16px; border: 1.5px solid #e4e5e8; border-radius: 14px; background: #fff; display: grid; gap: 2px; transition: border-color .2s, background .2s, box-shadow .2s }
-        .sg b { font-size: 15px; font-weight: 600 } .sg span { font-size: 13px; color: #8a8e95 }
-        .sg:hover { border-color: #ea9142 }
-        .sg.sel { border-color: #ea9142; background: #fff7ee; box-shadow: 0 0 0 3px rgba(234,145,66,.14) }
+        .seg-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 14px }
+        .seg-row h2 { margin: 0 }
+        .seg[hidden] { display: none !important }
+        .seg { display: inline-flex; padding: 3px; gap: 2px; background: #ececef; border-radius: 12px }
+        .sg { padding: 8px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 600; color: #6b6f76; transition: background .2s, color .2s, box-shadow .2s }
+        .sg:hover { color: #17191d }
+        .sg.sel { background: #17191d; color: #efc15b; box-shadow: 0 2px 8px rgba(0,0,0,.18) }
+        .multi-n { margin: 0 0 14px }
         .multi-h { margin: -6px 0 14px; font-size: 14px; color: #6b6f76; line-height: 1.5 }
         .item { position: relative; text-align: left; display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 1.5px solid #e5e6e9; border-radius: 18px; padding: 18px; transition: transform .25s, border-color .25s, background .25s, box-shadow .25s; animation: pane .4s ease both }
         .item:hover { border-color: #ea9142; transform: translateY(-2px) }
@@ -287,9 +290,8 @@
 
                     <div id="itemsBox" hidden>
                         <div class="credit-h" id="creditHead"><span class="ck"><i data-ic="check"></i></span><span id="creditHeadT"></span></div>
-                        <h2 class="sub">Select the equipment <span class="rq">*</span></h2>
-                        <div class="seg" id="seg" hidden role="group" aria-label="Type of service"><button type="button" class="sg" data-s="res" aria-pressed="true"><b>Residential</b><span>For your home</span></button><button type="button" class="sg" data-s="com" aria-pressed="false"><b>Commercial</b><span>For your business</span></button></div>
-                        <p class="multi-h" id="multiHint" hidden>You can choose more than one, for example a pump and a filter. One diagnostic visit covers them all.</p>
+                        <div class="seg-row"><h2 class="sub">Select the equipment <span class="rq">*</span></h2><div class="seg" id="seg" hidden role="group" aria-label="Type of service"><button type="button" class="sg" data-s="res" aria-pressed="true">Residential</button><button type="button" class="sg" data-s="com" aria-pressed="false">Commercial</button></div></div>
+                        <div class="callout multi-n" id="multiHint" hidden><i data-ic="info"></i><div id="multiHintT"></div></div>
                         <div class="items" id="items"></div>
                         <div class="er" id="e-item">Please select the equipment.</div>
                         <div class="callout credit-n" id="creditNote"><i data-ic="info"></i><div id="creditNoteT"></div></div>
@@ -514,9 +516,10 @@
             const c = SERVICES[k];
             const hasCom = c.items.some(x => x.commercial), hasRes = c.items.some(x => !x.commercial);
             S.seg = hasRes ? 'res' : 'com';
-            $('seg').hidden = !(hasCom && hasRes);   /* the Residential / Commercial switch appears only when this category has both */
+            $('seg').hidden = !(hasCom && hasRes && SEG_CATS.indexOf(k) > -1);   /* the Residential / Commercial switch appears only when this category has both */
             drawItems();
             $('multiHint').hidden = !MULTI[k];
+            if (MULTI[k]) $('multiHintT').innerHTML = `<b>One visit, one fee.</b> Select everything you want checked, for example the heater and the pump. For a single <b>${money(FEES[c.items[0].g].standard)}</b> diagnostic fee we inspect all of the equipment you choose. You do not pay a separate fee for each item.`;
             $('itemsBox').hidden = false; $('brandBox').hidden = !c.brand; $('notesBox').hidden = !S.item;
             if (scroll) $('itemsBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
@@ -532,6 +535,7 @@
             $('notesBox').hidden = !S.item;
         }
         $('seg').addEventListener('click', e => { const b = e.target.closest('.sg'); if (!b || b.dataset.s === S.seg) return; S.seg = b.dataset.s; S.items = []; S.item = null; drawItems(); });
+        const SEG_CATS = ['hvac', 'appliances'];   /* categories that may show the Residential / Commercial switch (only when both kinds are switched on) */
         const MULTI = { pool: true };   /* categories where several items can be picked in one request */
         const eqName = () => S.items.map(x => x.n).join(' + ');
         function pickItem(i) {
